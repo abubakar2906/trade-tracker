@@ -12,9 +12,8 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
+  id        String   @id                    // No longer @default(cuid()) — Clerk provides the ID
   email     String   @unique
-  password  String
   fullName  String?
   phone     String?
   location  String?
@@ -23,15 +22,12 @@ model User {
   preferredMarkets String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  isVerified Boolean @default(false)
-  otp        String?
-  otpExpiresAt DateTime?
-
+  // REMOVED: password, isVerified, otp, otpExpiresAt
+  // These are all managed by Clerk now
   trades      Trade[]
   strategies  Strategy[]
   aiInsights  AIInsight[]
 }
-
 enum TradeBias {
   BULLISH
   BEARISH

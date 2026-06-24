@@ -2,9 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Home, BarChart2, Settings, Menu, TrendingUp, FileText, NotebookPen, User, ChevronLeft, ChevronRight, Brain, LogOut } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { clearToken } from "@/app/lib/api"
+import { Home, BarChart2, Menu, NotebookPen, FileText, User, ChevronLeft, ChevronRight, Brain, LogOut } from "lucide-react"
+import { useClerk } from "@clerk/nextjs"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 
@@ -20,11 +19,10 @@ const navItems = [
 export default function Sidebar() {
   const [open, setOpen] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(false)
-  const router = useRouter()
+  const { signOut } = useClerk()
 
   const handleSignOut = () => {
-    clearToken()
-    router.push("/login")
+    signOut({ redirectUrl: '/sign-in' })
   }
 
   // Avoid creating inner components to prevent DOM unmounting on state change
@@ -32,23 +30,23 @@ export default function Sidebar() {
     <div className="flex flex-col h-full relative">
       <div className={`p-4 flex ${isCollapsed && !isMobile ? "flex-col items-center gap-4 mt-2" : "items-center justify-between"} min-h-[4rem] transition-all`}>
         {(!isCollapsed || isMobile) ? (
-          <img 
-            src="/tradetracker-full.svg" 
-            alt="TradeTracker" 
+          <img
+            src="/tradetracker-full.svg"
+            alt="TradeTracker"
             className="h-7 w-auto object-contain"
           />
         ) : (
-          <img 
-            src="/tradetracker-icon.svg" 
-            alt="TT" 
+          <img
+            src="/tradetracker-icon.svg"
+            alt="TT"
             className="h-8 w-8 object-contain"
           />
         )}
-        
+
         {!isMobile && (
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0"
             onClick={() => setIsCollapsed(!isCollapsed)}
           >
@@ -60,10 +58,10 @@ export default function Sidebar() {
         <ul className="space-y-2 p-2">
           {navItems.map((item) => (
             <li key={item.name}>
-              <Button 
-                variant="ghost" 
-                className={`w-full ${isCollapsed && !isMobile ? "justify-center px-0 flex" : "justify-start"}`} 
-                asChild 
+              <Button
+                variant="ghost"
+                className={`w-full ${isCollapsed && !isMobile ? "justify-center px-0 flex" : "justify-start"}`}
+                asChild
                 onClick={() => setOpen(false)}
               >
                 <Link href={item.href} title={isCollapsed ? item.name : undefined}>
@@ -78,9 +76,9 @@ export default function Sidebar() {
         </ul>
       </nav>
       <div className="p-4 mt-auto border-t border-border">
-        <Button 
-          variant="ghost" 
-          className={`w-full text-red-500 hover:text-red-600 hover:bg-red-500/10 ${isCollapsed && !isMobile ? "justify-center px-0 flex" : "justify-start"}`} 
+        <Button
+          variant="ghost"
+          className={`w-full text-red-500 hover:text-red-600 hover:bg-red-500/10 ${isCollapsed && !isMobile ? "justify-center px-0 flex" : "justify-start"}`}
           onClick={() => {
             handleSignOut()
             setOpen(false)
@@ -107,16 +105,14 @@ export default function Sidebar() {
           {renderContent(true)}
         </SheetContent>
       </Sheet>
-      
+
       {/* Desktop Sidebar */}
-      <div 
-        className={`hidden lg:flex bg-card text-card-foreground border-r border-border flex-col transition-all duration-300 ease-in-out ${
-          isCollapsed ? "w-16" : "w-64"
-        }`}
+      <div
+        className={`hidden lg:flex bg-card text-card-foreground border-r border-border flex-col transition-all duration-300 ease-in-out ${isCollapsed ? "w-16" : "w-64"
+          }`}
       >
         {renderContent(false)}
       </div>
     </>
   )
 }
-

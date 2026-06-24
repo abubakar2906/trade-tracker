@@ -26,11 +26,11 @@ export default function LandingPage() {
         >
           <img src="/tradetracker-full.svg" alt="TradeTracker" className="h-8 w-auto" />
           <div className="flex items-center gap-4">
-            <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/sign-in" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               Login
             </Link>
             <Button asChild size="sm" className="rounded-full px-5 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
-              <Link href="/signup">Get Started</Link>
+              <Link href="/sign-up">Get Started</Link>
             </Button>
           </div>
         </motion.nav>
@@ -73,10 +73,10 @@ export default function LandingPage() {
 
             <motion.div variants={FADE_UP} className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Button asChild size="lg" className="w-full sm:w-auto px-8 rounded-full h-14 text-base shadow-xl shadow-primary/20 hover:scale-105 transition-transform duration-300">
-                <Link href="/signup">Start Tracking for Free <ChevronRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/sign-up">Start Tracking for Free <ChevronRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto px-8 rounded-full h-14 text-base hover:bg-muted/50 transition-colors">
-                <Link href="/login">Sign In to Dashboard</Link>
+                <Link href="/sign-in">Sign In to Dashboard</Link>
               </Button>
             </motion.div>
 
@@ -396,7 +396,7 @@ export default function LandingPage() {
             </motion.p>
             <motion.div variants={FADE_UP} className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
               <Button asChild size="lg" className="w-full sm:w-auto px-12 h-16 text-lg rounded-full shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:shadow-[0_0_50px_rgba(16,185,129,0.5)] hover:-translate-y-1 transition-all duration-300">
-                <Link href="/signup">Create Your Free Account <ChevronRight className="ml-2 h-5 w-5" /></Link>
+                <Link href="/sign-up">Create Your Free Account <ChevronRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </motion.div>
             <motion.p variants={FADE_UP} className="text-sm text-muted-foreground opacity-80 pt-4">
@@ -416,8 +416,8 @@ export default function LandingPage() {
               © {new Date().getFullYear()} TradeTracker Platform. Engineered for traders who take their edge seriously.
             </p>
             <div className="flex items-center gap-8 text-sm font-medium text-muted-foreground">
-              <Link href="/login" className="hover:text-primary transition-colors">Login</Link>
-              <Link href="/signup" className="hover:text-primary transition-colors">Sign Up</Link>
+              <Link href="/sign-in" className="hover:text-primary transition-colors">Login</Link>
+              <Link href="/sign-up" className="hover:text-primary transition-colors">Sign Up</Link>
             </div>
           </div>
         </footer>

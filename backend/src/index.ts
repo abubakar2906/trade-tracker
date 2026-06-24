@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import dns from 'dns'
+import webhookRoutes from './routes/webhook.js'
 
 // Force IPv4 for all network requests (fixes Render/Cloudflare IPv6 routing hangs)
 dns.setDefaultResultOrder('ipv4first')
@@ -10,7 +11,7 @@ import rateLimit from 'express-rate-limit'
 import { pinoHttp } from 'pino-http'
 import { logger } from './utils/logger.js'
 import { errorHandler } from './middleware/errorHandler.js'
-import authRoutes from './routes/auth.js'
+// REMOVED: import authRoutes from './routes/auth.js'
 import tradeRoutes from './routes/trades.js'
 import strategyRoutes from './routes/strategies.js'
 import profileRoutes from './routes/profile.js'
@@ -34,14 +35,9 @@ app.use(cors({
 app.use(express.json())
 app.use(pinoHttp({ logger }))
 
-// Rate limit auth endpoints: max 15 requests per 15 minutes per IP
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 15,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many requests, please try again later.' },
-})
+app.use('/api/webhooks/clerk', webhookRoutes)
+
+// REMOVED: authLimiter (Clerk handles rate limiting on auth endpoints)
 
 // General API rate limit: 100 req/min per IP
 const apiLimiter = rateLimit({
@@ -52,7 +48,7 @@ const apiLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later.' },
 })
 
-app.use('/api/auth', authLimiter, authRoutes)
+// REMOVED: app.use('/api/auth', authLimiter, authRoutes)
 app.use('/api', apiLimiter)
 app.use('/api/trades', tradeRoutes)
 app.use('/api/import', importRoutes)

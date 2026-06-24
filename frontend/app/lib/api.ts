@@ -1,14 +1,23 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL
 
-function getTokenFromCookie(): string | null {
-  if (typeof document === 'undefined') return null
-  const match = document.cookie.match(/(?:^|;\s*)token=([^;]*)/)
-  return match ? decodeURIComponent(match[1]) : null
-}
-
+/**
+ * Fetches data from the backend API, automatically attaching the Clerk
+ * session token for authenticated requests.
+ *
+ * KEY ARCHITECTURAL DECISION:
+ * We use `window.Clerk.session.getToken()` instead of the React hook `useAuth()`
+ * because this is a plain utility function, not a React component.
+ * `getToken()` fetches a short-lived JWT from Clerk's session — it's automatically
+ * refreshed and never stored in localStorage or a manually-managed cookie.
+ */
 export async function apiFetch(path: string, options: RequestInit = {}) {
-  const token = getTokenFromCookie()
   const baseUrl = API_URL ? API_URL.trim() : ''
+
+  // Get the session token from Clerk
+  let token: string | null = null
+  if (typeof window !== 'undefined' && window.Clerk?.session) {
+    token = await window.Clerk.session.getToken()
+  }
 
   const res = await fetch(`${baseUrl}${path}`, {
     ...options,
@@ -35,17 +44,6 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
     return res.json()
   }
   return res.text()
-}
-
-export function saveToken(token: string) {
-  // Store only in a cookie (not localStorage) to reduce XSS attack surface.
-  // SameSite=Strict prevents CSRF. Secure ensures HTTPS-only in production.
-  const isSecure = location.protocol === 'https:'
-  document.cookie = `token=${encodeURIComponent(token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Strict${isSecure ? '; Secure' : ''}`
-}
-
-export function clearToken() {
-  document.cookie = 'token=; path=/; max-age=0; SameSite=Strict'
 }
 
 // --- Broker API methods ---
@@ -76,18 +74,22 @@ export async function deleteBrokerAccount(id: string) {
 export async function uploadCsvTrades(file: File) {
   const formData = new FormData()
   formData.append('file', file)
-  
-  const token = getTokenFromCookie()
+
+  let token: string | null = null
+  if (typeof window !== 'undefined' && window.Clerk?.session) {
+    token = await window.Clerk.session.getToken()
+  }
+
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
-  
+
   const res = await fetch(`${baseUrl}/api/import/csv`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${token}`
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: formData
+    body: formData,
   })
-  
+
   const data = await res.json()
   if (!res.ok) throw new Error(data.error || 'Failed to upload CSV')
   return data
