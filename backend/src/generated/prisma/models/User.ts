@@ -27,7 +27,6 @@ export type AggregateUser = {
 export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
-  password: string | null
   fullName: string | null
   phone: string | null
   location: string | null
@@ -36,15 +35,11 @@ export type UserMinAggregateOutputType = {
   preferredMarkets: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  isVerified: boolean | null
-  otp: string | null
-  otpExpiresAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
-  password: string | null
   fullName: string | null
   phone: string | null
   location: string | null
@@ -53,15 +48,11 @@ export type UserMaxAggregateOutputType = {
   preferredMarkets: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  isVerified: boolean | null
-  otp: string | null
-  otpExpiresAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
   id: number
   email: number
-  password: number
   fullName: number
   phone: number
   location: number
@@ -70,9 +61,6 @@ export type UserCountAggregateOutputType = {
   preferredMarkets: number
   createdAt: number
   updatedAt: number
-  isVerified: number
-  otp: number
-  otpExpiresAt: number
   _all: number
 }
 
@@ -80,7 +68,6 @@ export type UserCountAggregateOutputType = {
 export type UserMinAggregateInputType = {
   id?: true
   email?: true
-  password?: true
   fullName?: true
   phone?: true
   location?: true
@@ -89,15 +76,11 @@ export type UserMinAggregateInputType = {
   preferredMarkets?: true
   createdAt?: true
   updatedAt?: true
-  isVerified?: true
-  otp?: true
-  otpExpiresAt?: true
 }
 
 export type UserMaxAggregateInputType = {
   id?: true
   email?: true
-  password?: true
   fullName?: true
   phone?: true
   location?: true
@@ -106,15 +89,11 @@ export type UserMaxAggregateInputType = {
   preferredMarkets?: true
   createdAt?: true
   updatedAt?: true
-  isVerified?: true
-  otp?: true
-  otpExpiresAt?: true
 }
 
 export type UserCountAggregateInputType = {
   id?: true
   email?: true
-  password?: true
   fullName?: true
   phone?: true
   location?: true
@@ -123,9 +102,6 @@ export type UserCountAggregateInputType = {
   preferredMarkets?: true
   createdAt?: true
   updatedAt?: true
-  isVerified?: true
-  otp?: true
-  otpExpiresAt?: true
   _all?: true
 }
 
@@ -204,7 +180,6 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: string
   email: string
-  password: string
   fullName: string | null
   phone: string | null
   location: string | null
@@ -213,9 +188,6 @@ export type UserGroupByOutputType = {
   preferredMarkets: string | null
   createdAt: Date
   updatedAt: Date
-  isVerified: boolean
-  otp: string | null
-  otpExpiresAt: Date | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -242,7 +214,6 @@ export type UserWhereInput = {
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  password?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   location?: Prisma.StringNullableFilter<"User"> | string | null
@@ -251,9 +222,6 @@ export type UserWhereInput = {
   preferredMarkets?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  isVerified?: Prisma.BoolFilter<"User"> | boolean
-  otp?: Prisma.StringNullableFilter<"User"> | string | null
-  otpExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   trades?: Prisma.TradeListRelationFilter
   strategies?: Prisma.StrategyListRelationFilter
   aiInsights?: Prisma.AIInsightListRelationFilter
@@ -262,7 +230,6 @@ export type UserWhereInput = {
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -271,9 +238,6 @@ export type UserOrderByWithRelationInput = {
   preferredMarkets?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  isVerified?: Prisma.SortOrder
-  otp?: Prisma.SortOrderInput | Prisma.SortOrder
-  otpExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   trades?: Prisma.TradeOrderByRelationAggregateInput
   strategies?: Prisma.StrategyOrderByRelationAggregateInput
   aiInsights?: Prisma.AIInsightOrderByRelationAggregateInput
@@ -285,7 +249,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  password?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   location?: Prisma.StringNullableFilter<"User"> | string | null
@@ -294,9 +257,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   preferredMarkets?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  isVerified?: Prisma.BoolFilter<"User"> | boolean
-  otp?: Prisma.StringNullableFilter<"User"> | string | null
-  otpExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   trades?: Prisma.TradeListRelationFilter
   strategies?: Prisma.StrategyListRelationFilter
   aiInsights?: Prisma.AIInsightListRelationFilter
@@ -305,7 +265,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -314,9 +273,6 @@ export type UserOrderByWithAggregationInput = {
   preferredMarkets?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  isVerified?: Prisma.SortOrder
-  otp?: Prisma.SortOrderInput | Prisma.SortOrder
-  otpExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -328,7 +284,6 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  password?: Prisma.StringWithAggregatesFilter<"User"> | string
   fullName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   location?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -337,15 +292,11 @@ export type UserScalarWhereWithAggregatesInput = {
   preferredMarkets?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
-  isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  otp?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  otpExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -354,18 +305,14 @@ export type UserCreateInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   strategies?: Prisma.StrategyCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -374,9 +321,6 @@ export type UserUncheckedCreateInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   strategies?: Prisma.StrategyUncheckedCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightUncheckedCreateNestedManyWithoutUserInput
@@ -385,7 +329,6 @@ export type UserUncheckedCreateInput = {
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -394,9 +337,6 @@ export type UserUpdateInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   strategies?: Prisma.StrategyUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUpdateManyWithoutUserNestedInput
@@ -405,7 +345,6 @@ export type UserUpdateInput = {
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -414,18 +353,14 @@ export type UserUncheckedUpdateInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   strategies?: Prisma.StrategyUncheckedUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -434,15 +369,11 @@ export type UserCreateManyInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -451,15 +382,11 @@ export type UserUpdateManyMutationInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -468,15 +395,11 @@ export type UserUncheckedUpdateManyInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -485,15 +408,11 @@ export type UserCountOrderByAggregateInput = {
   preferredMarkets?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  isVerified?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  otpExpiresAt?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -502,15 +421,11 @@ export type UserMaxOrderByAggregateInput = {
   preferredMarkets?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  isVerified?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  otpExpiresAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -519,9 +434,6 @@ export type UserMinOrderByAggregateInput = {
   preferredMarkets?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  isVerified?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  otpExpiresAt?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -539,14 +451,6 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type UserCreateNestedOneWithoutTradesInput = {
@@ -592,9 +496,8 @@ export type UserUpdateOneRequiredWithoutStrategiesNestedInput = {
 }
 
 export type UserCreateWithoutTradesInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -603,17 +506,13 @@ export type UserCreateWithoutTradesInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   strategies?: Prisma.StrategyCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTradesInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -622,9 +521,6 @@ export type UserUncheckedCreateWithoutTradesInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   strategies?: Prisma.StrategyUncheckedCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightUncheckedCreateNestedManyWithoutUserInput
 }
@@ -648,7 +544,6 @@ export type UserUpdateToOneWithWhereWithoutTradesInput = {
 export type UserUpdateWithoutTradesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -657,9 +552,6 @@ export type UserUpdateWithoutTradesInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   strategies?: Prisma.StrategyUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUpdateManyWithoutUserNestedInput
 }
@@ -667,7 +559,6 @@ export type UserUpdateWithoutTradesInput = {
 export type UserUncheckedUpdateWithoutTradesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -676,17 +567,13 @@ export type UserUncheckedUpdateWithoutTradesInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   strategies?: Prisma.StrategyUncheckedUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiInsightsInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -695,17 +582,13 @@ export type UserCreateWithoutAiInsightsInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   strategies?: Prisma.StrategyCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiInsightsInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -714,9 +597,6 @@ export type UserUncheckedCreateWithoutAiInsightsInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   strategies?: Prisma.StrategyUncheckedCreateNestedManyWithoutUserInput
 }
@@ -740,7 +620,6 @@ export type UserUpdateToOneWithWhereWithoutAiInsightsInput = {
 export type UserUpdateWithoutAiInsightsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -749,9 +628,6 @@ export type UserUpdateWithoutAiInsightsInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   strategies?: Prisma.StrategyUpdateManyWithoutUserNestedInput
 }
@@ -759,7 +635,6 @@ export type UserUpdateWithoutAiInsightsInput = {
 export type UserUncheckedUpdateWithoutAiInsightsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -768,17 +643,13 @@ export type UserUncheckedUpdateWithoutAiInsightsInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   strategies?: Prisma.StrategyUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStrategiesInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -787,17 +658,13 @@ export type UserCreateWithoutStrategiesInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStrategiesInput = {
-  id?: string
+  id: string
   email: string
-  password: string
   fullName?: string | null
   phone?: string | null
   location?: string | null
@@ -806,9 +673,6 @@ export type UserUncheckedCreateWithoutStrategiesInput = {
   preferredMarkets?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  isVerified?: boolean
-  otp?: string | null
-  otpExpiresAt?: Date | string | null
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   aiInsights?: Prisma.AIInsightUncheckedCreateNestedManyWithoutUserInput
 }
@@ -832,7 +696,6 @@ export type UserUpdateToOneWithWhereWithoutStrategiesInput = {
 export type UserUpdateWithoutStrategiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -841,9 +704,6 @@ export type UserUpdateWithoutStrategiesInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUpdateManyWithoutUserNestedInput
 }
@@ -851,7 +711,6 @@ export type UserUpdateWithoutStrategiesInput = {
 export type UserUncheckedUpdateWithoutStrategiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -860,9 +719,6 @@ export type UserUncheckedUpdateWithoutStrategiesInput = {
   preferredMarkets?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   aiInsights?: Prisma.AIInsightUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -919,7 +775,6 @@ export type UserCountOutputTypeCountAiInsightsArgs<ExtArgs extends runtime.Types
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
-  password?: boolean
   fullName?: boolean
   phone?: boolean
   location?: boolean
@@ -928,9 +783,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   preferredMarkets?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  isVerified?: boolean
-  otp?: boolean
-  otpExpiresAt?: boolean
   trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
   strategies?: boolean | Prisma.User$strategiesArgs<ExtArgs>
   aiInsights?: boolean | Prisma.User$aiInsightsArgs<ExtArgs>
@@ -940,7 +792,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
-  password?: boolean
   fullName?: boolean
   phone?: boolean
   location?: boolean
@@ -949,15 +800,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   preferredMarkets?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  isVerified?: boolean
-  otp?: boolean
-  otpExpiresAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
-  password?: boolean
   fullName?: boolean
   phone?: boolean
   location?: boolean
@@ -966,15 +813,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   preferredMarkets?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  isVerified?: boolean
-  otp?: boolean
-  otpExpiresAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
   email?: boolean
-  password?: boolean
   fullName?: boolean
   phone?: boolean
   location?: boolean
@@ -983,12 +826,9 @@ export type UserSelectScalar = {
   preferredMarkets?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  isVerified?: boolean
-  otp?: boolean
-  otpExpiresAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "fullName" | "phone" | "location" | "bio" | "tradingStyle" | "preferredMarkets" | "createdAt" | "updatedAt" | "isVerified" | "otp" | "otpExpiresAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "fullName" | "phone" | "location" | "bio" | "tradingStyle" | "preferredMarkets" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
   strategies?: boolean | Prisma.User$strategiesArgs<ExtArgs>
@@ -1008,7 +848,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
-    password: string
     fullName: string | null
     phone: string | null
     location: string | null
@@ -1017,9 +856,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     preferredMarkets: string | null
     createdAt: Date
     updatedAt: Date
-    isVerified: boolean
-    otp: string | null
-    otpExpiresAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1448,7 +1284,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
-  readonly password: Prisma.FieldRef<"User", 'String'>
   readonly fullName: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly location: Prisma.FieldRef<"User", 'String'>
@@ -1457,9 +1292,6 @@ export interface UserFieldRefs {
   readonly preferredMarkets: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
-  readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
-  readonly otp: Prisma.FieldRef<"User", 'String'>
-  readonly otpExpiresAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 

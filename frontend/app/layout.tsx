@@ -20,6 +20,7 @@ export default function RootLayout({
   return (
     <ClerkProvider
       appearance={{
+        // @ts-expect-error - Clerk v7 type issue: baseTheme works at runtime but is missing from Appearance<Theme>
         baseTheme: dark,
       }}
       signInFallbackRedirectUrl="/dashboard"
