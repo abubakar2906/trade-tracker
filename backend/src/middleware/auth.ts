@@ -50,10 +50,13 @@ export const authenticate = [
         })
         console.log(`Fallback: Created user ${req.userId} in DB via middleware.`)
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error ensuring user exists in DB via middleware:', err)
       // If we fail to create the user, do not proceed because the trade creation will fail with a foreign key constraint.
-      res.status(500).json({ error: 'Failed to sync user to database. Please ensure CLERK_SECRET_KEY is valid and try again.' })
+      res.status(500).json({ 
+        error: 'Failed to sync user to database. Please ensure CLERK_SECRET_KEY is valid and try again.',
+        details: err?.message || String(err)
+      })
       return
     }
 
