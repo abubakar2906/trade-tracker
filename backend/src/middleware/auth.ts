@@ -31,9 +31,15 @@ export const authenticate = [
       
       if (!user) {
         const clerkUser = await clerkClient.users.getUser(req.userId)
-        const primaryEmail = clerkUser.emailAddresses.find(
+        
+        let primaryEmail = clerkUser.emailAddresses.find(
           (email: any) => email.id === clerkUser.primaryEmailAddressId
-        )?.emailAddress || clerkUser.emailAddresses[0]?.emailAddress || ''
+        )?.emailAddress || clerkUser.emailAddresses[0]?.emailAddress
+        
+        if (!primaryEmail) {
+          // Fallback to a unique dummy email if the user signed up via phone or otherwise has no email
+          primaryEmail = `no-email-${req.userId}@placeholder.com`
+        }
         
         await prisma.user.create({
           data: {
@@ -46,6 +52,9 @@ export const authenticate = [
       }
     } catch (err) {
       console.error('Error ensuring user exists in DB via middleware:', err)
+      // If we fail to create the user, do not proceed because the trade creation will fail with a foreign key constraint.
+      res.status(500).json({ error: 'Failed to sync user to database. Please ensure CLERK_SECRET_KEY is valid and try again.' })
+      return
     }
 
     next()
