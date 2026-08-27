@@ -9,7 +9,7 @@ TradeTracker is a premium, full-stack trading journal and performance analytics 
 ## Key Features
 
 - **Live Performance Analytics** — Real-time tracking of P&L, Win Rate, Profit Factor, and R:R ratio across your entire trade history.
-- **Email OTP Authentication** — Secure sign-up flow with 6-digit one-time password email verification. Unverified accounts cannot log in.
+- **Clerk Authentication** — Secure, hosted sign-up/sign-in flow, with webhook-driven sync of new users into the database.
 - **AI Trading Coach (Llama 3.3)** — Powered by Groq. Automatically analyzes your trade history, identifies behavioral leaks, and generates personalized, actionable insights.
 - **AI Chat Interface** — Conversational AI coach that has full context of your trade data for real-time coaching Q&A.
 - **Broker-Agnostic CSV Import** — Dynamic column mapper that handles disparate CSV formats from different brokers, with intelligent fallbacks for missing fields.
@@ -25,7 +25,7 @@ TradeTracker is a premium, full-stack trading journal and performance analytics 
 ### Frontend
 | Technology | Purpose |
 |---|---|
-| [Next.js 15+](https://nextjs.org/) (App Router) | Framework & routing |
+| [Next.js 16+](https://nextjs.org/) (App Router) | Framework & routing |
 | [React 19](https://react.dev/) | UI library |
 | [TypeScript](https://www.typescriptlang.org/) | Type safety |
 | [Tailwind CSS](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/) | Styling & primitives |
@@ -42,11 +42,11 @@ TradeTracker is a premium, full-stack trading journal and performance analytics 
 | [PostgreSQL](https://www.postgresql.org/) | Primary database |
 | [TypeScript](https://www.typescriptlang.org/) | Type safety |
 | [Groq SDK](https://groq.com/) | AI inference (Llama 3.3) |
-| [Nodemailer](https://nodemailer.com/) | Transactional OTP emails |
-| [JWT](https://jwt.io/) + [BcryptJS](https://github.com/dcodeIO/bcrypt.js) | Auth & password hashing |
+| [Clerk](https://clerk.com/) | Authentication & session management |
+| [Svix](https://www.svix.com/) | Clerk webhook signature verification |
 | [Zod](https://zod.dev/) | Request schema validation |
 | [Pino](https://getpino.io/) | Structured JSON logging |
-| [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit) | API & auth rate limiting |
+| [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit) | General API rate limiting |
 | [multer](https://github.com/expressjs/multer) | Multipart file upload (CSV) |
 
 ---
@@ -56,14 +56,14 @@ TradeTracker is a premium, full-stack trading journal and performance analytics 
 ### Prerequisites
 - Node.js v18+
 - A PostgreSQL database (e.g., [Supabase](https://supabase.com/), [Railway](https://railway.app/), or [Render](https://render.com/))
-- A transactional email provider (Gmail App Password, [Resend](https://resend.com/), etc.)
+- A [Clerk](https://clerk.com/) account (publishable + secret key, free tier available)
 - A [Groq](https://console.groq.com/) API key (free tier available)
 
 ### Installation
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/your-username/trade-tracker.git
+git clone https://github.com/abubakar2906/trade-tracker.git
 cd trade-tracker
 ```
 
@@ -71,8 +71,7 @@ cd trade-tracker
 ```bash
 cd backend
 npm install
-# Copy the example env and fill in your values
-cp .env.example .env
+# Create backend/.env with the values listed under Environment Variables below
 npm run db:push      # Push schema to your database
 npm run dev          # Starts on http://localhost:5000
 ```
@@ -81,8 +80,7 @@ npm run dev          # Starts on http://localhost:5000
 ```bash
 cd ../frontend
 npm install
-# Create env file and set your backend URL
-echo "NEXT_PUBLIC_API_URL=http://localhost:5000" > .env.local
+# Create frontend/.env.local with the values listed under Environment Variables below
 npm run dev          # Starts on http://localhost:3000
 ```
 
@@ -93,24 +91,21 @@ npm run dev          # Starts on http://localhost:3000
 ### Backend (`/backend/.env`)
 
 ```env
-DATABASE_URL=         # PostgreSQL connection string
-JWT_SECRET=           # Long, random secret for JWT signing
+DATABASE_URL=          # PostgreSQL connection string
 PORT=5000
 
-GROQ_API_KEY=         # From https://console.groq.com
+GROQ_API_KEY=           # From https://console.groq.com
 
-# SMTP — for OTP email verification
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=            # Your email address
-SMTP_PASS=            # App Password (not your real password)
+CLERK_SECRET_KEY=      # From your Clerk dashboard
+CLERK_WEBHOOK_SECRET=  # Clerk webhook signing secret, used to verify /api/webhooks/clerk
 ```
 
 ### Frontend (`/frontend/.env.local`)
 
 ```env
-NEXT_PUBLIC_API_URL=  # e.g. http://localhost:5000 or your deployed backend URL
+NEXT_PUBLIC_API_URL=                  # e.g. http://localhost:5000 or your deployed backend URL
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=    # From your Clerk dashboard
+CLERK_SECRET_KEY=                     # From your Clerk dashboard
 ```
 
 ---
@@ -124,36 +119,32 @@ trade-tracker/
 │   │   └── schema.prisma       # Database models
 │   └── src/
 │       ├── db/                 # Prisma client with connection pool config
-│       ├── middleware/         # Auth, validation, error handler, rate limit
-│       ├── routes/             # auth, trades, import, ai, news, profile, strategies
+│       ├── middleware/         # Clerk auth, validation, error handler
+│       ├── routes/             # trades, import, ai, news, profile, strategies, webhook (Clerk sync)
 │       ├── services/
-│       │   ├── ai.ts           # Groq/Llama insight generation & chat
-│       │   └── email.ts        # Nodemailer OTP email service
+│       │   └── ai.ts           # Groq/Llama insight generation & chat
 │       └── index.ts            # App entry point
 ├── frontend/
 │   ├── app/
-│   │   ├── (auth)/             # Login & Signup pages (OTP flow)
+│   │   ├── sign-in/, sign-up/  # Clerk-hosted auth pages
 │   │   ├── (main)/dashboard/   # Protected dashboard & sub-pages
 │   │   ├── components/         # InsightCards, RecentTrades, NewsWidget, Sidebar
 │   │   └── page.tsx            # Animated public landing page
 │   ├── middleware.ts            # Next.js route protection
 │   └── public/screenshots/     # App screenshots used on landing page
-└── sample_trades.csv           # Example CSV for testing the import feature
+└── mobile/                     # React Native (Expo) companion app
 ```
 
 ---
 
 ## Security
 
-- Passwords hashed with **bcrypt** (cost factor 10)
-- JWTs expire after **7 days**, signed with a secret
-- Email verified via **6-digit OTP with 10-minute expiry** before login is permitted
-- Auth endpoints rate-limited to **15 requests per 15 minutes**
+- Authentication and session handling delegated to **Clerk** (hosted sign-in/up, secure session cookies)
+- Clerk webhook payloads verified via **Svix signatures** before syncing user records to the database
 - General API endpoints rate-limited to **100 requests per minute**
 - All trade mutations validate **user ownership** before DB writes (no IDOR)
 - CSV uploads capped at **5MB** with MIME type validation
 - CORS restricted to **known frontend origins only**
-- Token stored in **`SameSite=Strict` cookie** (not `localStorage`) to reduce XSS surface
 
 ---
 
