@@ -158,7 +158,7 @@ export type TradeReviewGroupByOutputType = {
   _max: TradeReviewMaxAggregateOutputType | null
 }
 
-type GetTradeReviewGroupByPayload<T extends TradeReviewGroupByArgs> = Prisma.PrismaPromise<
+export type GetTradeReviewGroupByPayload<T extends TradeReviewGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TradeReviewGroupByOutputType, T['by']> &
       {

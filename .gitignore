@@ -3,6 +3,9 @@ node_modules/
 .pnp
 .pnp.js
 
+# Expo (mobile)
+mobile/.expo/
+
 # Next.js
 frontend/.next/
 frontend/out/

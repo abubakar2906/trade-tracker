@@ -179,7 +179,7 @@ export type AIInsightGroupByOutputType = {
   _max: AIInsightMaxAggregateOutputType | null
 }
 
-type GetAIInsightGroupByPayload<T extends AIInsightGroupByArgs> = Prisma.PrismaPromise<
+export type GetAIInsightGroupByPayload<T extends AIInsightGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AIInsightGroupByOutputType, T['by']> &
       {

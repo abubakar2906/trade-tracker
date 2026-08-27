@@ -32,19 +32,6 @@ router.get('/', authenticate, async (req: AuthRequest, res: Response) => {
       event.impact === 'High' || event.impact === 'Medium'
     )
 
-    // TODO: UNCOMMENT TO TEST THE UI TOAST NOTIFICATION 
-    /*
-    const mockDate = new Date(now + 14 * 60 * 1000).toISOString()
-    filteredEvents.unshift({
-      title: "MOCK: Fed Interest Rate Decision",
-      country: "USD",
-      date: mockDate,
-      impact: "High",
-      forecast: "5.5%",
-      previous: "5.5%"
-    })
-    */
-
     // Update cache
     cachedNews = filteredEvents
     lastFetched = now

@@ -210,7 +210,7 @@ export type StrategyGroupByOutputType = {
   _max: StrategyMaxAggregateOutputType | null
 }
 
-type GetStrategyGroupByPayload<T extends StrategyGroupByArgs> = Prisma.PrismaPromise<
+export type GetStrategyGroupByPayload<T extends StrategyGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<StrategyGroupByOutputType, T['by']> &
       {

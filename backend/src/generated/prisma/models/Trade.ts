@@ -257,7 +257,7 @@ export type TradeGroupByOutputType = {
   _max: TradeMaxAggregateOutputType | null
 }
 
-type GetTradeGroupByPayload<T extends TradeGroupByArgs> = Prisma.PrismaPromise<
+export type GetTradeGroupByPayload<T extends TradeGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TradeGroupByOutputType, T['by']> &
       {
